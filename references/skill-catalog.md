@@ -12,3 +12,7 @@ A Skill atual `librecode-project-bootstrap` trata **criação inicial e auditori
 ## Público ou interno
 
 Antes da admissão, identifique a audiência e classifique a confidencialidade. Este catálogo só admite metodologia e engenharia open source úteis a terceiros, sem arquivos internos, dados de clientes, preços, credenciais, endereços ou fluxos comerciais privados. Quando um fluxo misturar regras genéricas e regras internas, separe o núcleo publicável do adaptador privado, mantendo somente a referência estritamente necessária em cada catálogo. Idioma não define visibilidade; traduções não justificam Skills duplicadas. Consulte a [política de idioma e visibilidade](language-policy.md).
+
+## Native Nextcloud app engineering
+
+The Nextcloud skill is a domain engineering workflow for native app architecture, cross-layer integration and readiness, not a second bootstrap or issue-management workflow. Bootstrap owns repository governance; the Nextcloud skill owns native API, dependency isolation, UI, compatibility and runtime validation. See [positive, clean, routing and adversarial cases](../skills/nextcloud-app-engineering/references/evaluation-scenarios.md).

@@ -39,20 +39,26 @@ class PluginContractTest(unittest.TestCase):
 
     def test_skill_frontmatter_and_bilingual_discovery(self):
         skills = list((ROOT / "skills").glob("*/SKILL.md"))
-        self.assertEqual(len(skills), 1)
+        self.assertEqual({skill.parent.name for skill in skills}, {"librecode-project-bootstrap", "nextcloud-app-engineering"})
         for skill in skills:
             text = skill.read_text()
             self.assertTrue(text.startswith("---\n"))
             frontmatter = text.split("---\n", 2)[1]
             self.assertIn("name: " + skill.parent.name, frontmatter)
             self.assertRegex(frontmatter, r"(?m)^description: .{60,}")
-            self.assertRegex(frontmatter.lower(), r"criar|inicializar|auditar")
-            self.assertIn("bootstrap", frontmatter.lower())
-            self.assertIn("references/security-and-supply-chain.md", text)
+            self.assertRegex(frontmatter.lower(), r"criar|inicializar|auditar|desenvolver")
+            if skill.parent.name == "librecode-project-bootstrap":
+                self.assertIn("bootstrap", frontmatter.lower())
+                self.assertIn("references/security-and-supply-chain.md", text)
+            else:
+                self.assertIn("Nextcloud", frontmatter)
+                for reference in ("native-app-standards", "review-gates", "handoff-template", "evaluation-scenarios"):
+                    self.assertIn(f"references/{reference}.md", text)
+                self.assertIn("../../references/untrusted-input.md", text)
             for link in re.findall(r"\]\(([^)]+)\)", text):
                 target = link.split("#", 1)[0]
                 if target and not target.startswith(("https://", "http://")):
-                    self.assertTrue((skill.parent / target).resolve().is_relative_to(skill.parent.resolve()), target)
+                    self.assertTrue((skill.parent / target).resolve().is_relative_to(ROOT.resolve()), target)
             self.assertIn("AGPL-3.0-or-later", text)
 
     def test_internal_markdown_links_resolve(self):
@@ -71,7 +77,7 @@ class PluginContractTest(unittest.TestCase):
         self.assertEqual((ROOT / "LICENSES/MIT.txt").read_bytes(), (ROOT / "skills/librecode-project-bootstrap/assets/MIT.txt").read_bytes())
 
     def test_no_copied_libresign_skills_or_duplicated_rulesets(self):
-        self.assertEqual({x.name for x in (ROOT / "skills").iterdir()}, {"librecode-project-bootstrap"})
+        self.assertEqual({x.name for x in (ROOT / "skills").iterdir()}, {"librecode-project-bootstrap", "nextcloud-app-engineering"})
         self.assertFalse((ROOT / "governance.config.json").exists())
         self.assertIn("LibreCodeCoop/.github", (ROOT / "AGENTS.md").read_text())
         self.assertIn("ZIP", (ROOT / "README.md").read_text())
