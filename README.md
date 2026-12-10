@@ -18,6 +18,7 @@ English is preferred for **new public-facing instructions** to support internati
 | Catalog | Skill | What it helps with | Availability |
 | --- | --- | --- | --- |
 | **[Public (this repository)](https://github.com/LibreCodeCoop/agent-skills)** | [librecode-project-bootstrap](skills/librecode-project-bootstrap/SKILL.md) | Creating and reviewing open-source projects with consistent quality, security, and collaboration practices. | Under review in [PR #1](https://github.com/LibreCodeCoop/agent-skills/pull/1) |
+| **Public** | [nextcloud-app-engineering](skills/nextcloud-app-engineering/SKILL.md) | Design and validate native Nextcloud apps, API extraction, scoped dependencies, Vue/TypeScript, localization and real CI. | Git-backed catalog |
 | **[Private internal](https://github.com/LibreCodeCoop/agent-skills-internal)** | No operational skills yet | Future commercial, administrative, and cooperative workflows for authorized LibreCode members. | Catalog in preparation; restricted access |
 
 The internal repository is accessible only to authorized collaborators. Listing it here does not grant access or expose its contents. **Skills under review are not yet published as installed plugins.**
