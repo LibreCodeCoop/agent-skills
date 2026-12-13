@@ -7,7 +7,8 @@ Report results from observed evidence only.
 
 - Repository, branch, base and current SHA:
 - User goal, scope/exclusions:
-- Nextcloud/PHP matrix and database engines:
+- Nextcloud/PHP matrix, database engines, branch/release decision and upstream source revisions:
+- Managed workflow catalog revision, consumer locks/patches, executed test entry points and any justified supplemental workflows:
 - Server-owned API, model, permissions and public route/token handling:
 - Optional integrations, runtime dependencies and any native-convention exception:
 

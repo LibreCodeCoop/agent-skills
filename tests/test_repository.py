@@ -52,7 +52,7 @@ class PluginContractTest(unittest.TestCase):
                 self.assertIn("references/security-and-supply-chain.md", text)
             else:
                 self.assertIn("Nextcloud", frontmatter)
-                for reference in ("native-app-standards", "review-gates", "handoff-template", "evaluation-scenarios"):
+                for reference in ("native-app-standards", "compatibility-and-ci", "review-gates", "handoff-template", "evaluation-scenarios"):
                     self.assertIn(f"references/{reference}.md", text)
                 self.assertIn("../../references/untrusted-input.md", text)
             for link in re.findall(r"\]\(([^)]+)\)", text):

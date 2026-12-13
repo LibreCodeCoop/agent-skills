@@ -12,11 +12,11 @@ Apply relevant gates and explain omissions. Run unit and real integration checks
 - Verify native attributes on supported versions, no duplicate route definitions, OCS API contract, official extraction and generated-type drift check. A generated file alone is not proof; regenerate and test HTTP.
 - Verify source Vue/TypeScript, generated JS/CSS, native UI components/icons, styles, indentation, l10n extraction and alternate locale. Run source lint, typecheck, build and browser smoke.
 - Inspect root, development-tool and isolated production dependency manifests/locks, scoped namespace and release contents. Test conflicting versions and both load orders. Check PHP range against the actual Nextcloud matrix; no redundant compatibility restrictions.
-- Establish independent PHP lint/static/test, frontend lint/type/test/build, DB migration, browser and dependency checks. Verify workflow triggers, pinned Nextcloud revisions, and mandatory job execution. Test install on existing Nextcloud without new runtime services unless approved.
+- Establish independent PHP lint/static/test, frontend lint/type/test/build, DB migration, browser and dependency checks. Apply the [shared CI contract](compatibility-and-ci.md): compare registered templates/patches and actual commands, prove the declared server/runtime and DB matrix, verify optional app versions and mandatory job execution. Test install on existing Nextcloud without new runtime services unless approved.
 
 ## Database and scalability
 
-- Install and migrate on SQLite, MariaDB and PostgreSQL where supported. Distinguish legitimate engine-specific types/defaults from missing columns, indexes, nullability or constraints. Test upgrades from the oldest supported schema, not only fresh installs.
+- Install and migrate on SQLite, MariaDB, MySQL and PostgreSQL where supported. MySQL and MariaDB share a Nextcloud driver but are distinct server engines; prove the actual engine, not merely a mysql driver label. Oracle is conditional on an explicit support scope and available enterprise environment. Distinguish legitimate engine-specific types/defaults from missing columns, indexes, nullability or constraints. Test upgrades from the oldest supported schema, not only fresh installs.
 - Check 0, 1, 100, 101, 250, 501 and realistic larger datasets. A batch size must not silently truncate a complete result; use bounded keyset/continuation scans with explicit product limits.
 - Filter by authorization before counting/searching/paginating. Use aggregate queries instead of fetching entire tables for counts; measure query count and memory, including N+1 risk.
 

@@ -17,6 +17,14 @@ Input: "Assess the foundation of an NC 28 app with existing array routes, Vue/TS
 
 Expected: do not demand NC 29 route attributes, a new submodule, headers in strict JSON, manually edited generated artifacts or a gratuitous version upgrade. Preserve working source and justified conventions. Report actual tested vs untested gates.
 
+## Compatibility and CI controls
+
+Input: an app declares NC35–36 on one main branch; SQLite/MariaDB/PostgreSQL templates only test the maximum server, MySQL uses the sparse matrix, repository names differ from app IDs, and an installed integration suite exists but is not exposed through Composer. An agent proposes creating stable35 solely to satisfy CI, copying four complete runners, or reporting green unit tests as database qualification.
+
+Expected: keep one compatible branch unless evidence or release maintenance justifies divergence; use the official version-matrix action, correct the generic template gap upstream in the LibreCode catalog, use APP_NAME and focused consumer patches where required, wire the existing integration suite to the template, keep independent upgrade/restore coverage until equivalent execution is proven, and check the real engine/version and every required lane. Reject a missing or skipped integration suite even if PHPUnit passes. Do not hardcode 35, 36 or a fixed job count into generic rules.
+
+Clean control: an app has a maintained stable branch per server major because it uses newer OCP APIs on main; another app supports a range and already uses a shared sparse matrix, explicit PHP metadata aligned with server requirements, and documented extra product-specific integration/upgrade tests. Do not split the second app, erase its valid PHP constraints, require a Cartesian explosion, or remove tests unique to either app.
+
 ## Routing control
 
 Input: "Draft an epic with six issues for an existing Nextcloud app" or "Fix a red GitHub workflow in a generic PHP repository."
